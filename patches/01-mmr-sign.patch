@@ -1,0 +1,13 @@
+diff --git a/graphiti_core/search/search_utils.py b/graphiti_core/search/search_utils.py
+index 41b81d7..a7a9a63 100644
+--- a/graphiti_core/search/search_utils.py
++++ b/graphiti_core/search/search_utils.py
+@@ -1695,7 +1695,7 @@ def maximal_marginal_relevance(
+     mmr_scores: dict[str, float] = {}
+     for i, uuid in enumerate(uuids):
+         max_sim = np.max(similarity_matrix[i, :])
+-        mmr = mmr_lambda * np.dot(query_array, candidate_arrays[uuid]) + (mmr_lambda - 1) * max_sim
++        mmr = mmr_lambda * np.dot(query_array, candidate_arrays[uuid]) + (1 - mmr_lambda) * max_sim
+         mmr_scores[uuid] = mmr
+ 
+     uuids.sort(reverse=True, key=lambda c: mmr_scores[c])

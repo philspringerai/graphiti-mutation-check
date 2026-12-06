@@ -1,0 +1,12 @@
+diff --git a/graphiti_core/utils/maintenance/temporal_edge_utils.py b/graphiti_core/utils/maintenance/temporal_edge_utils.py
+index 6a8e161..13b0133 100644
+--- a/graphiti_core/utils/maintenance/temporal_edge_utils.py
++++ b/graphiti_core/utils/maintenance/temporal_edge_utils.py
+@@ -64,7 +64,6 @@ def normalize_future_temporal_bounds(
+         invalid_at_utc is not None
+         and invalid_at_utc > reference_time_utc
+         and _DEADLINE_RE.search(fact)
+-        and not _ONGOING_STATE_END_RE.search(fact)
+     ):
+         invalid_at_utc = None
+ 

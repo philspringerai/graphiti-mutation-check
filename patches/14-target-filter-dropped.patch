@@ -1,0 +1,12 @@
+diff --git a/graphiti_core/search/search_filters.py b/graphiti_core/search/search_filters.py
+index 1393374..28a1e56 100644
+--- a/graphiti_core/search/search_filters.py
++++ b/graphiti_core/search/search_filters.py
+@@ -143,7 +143,6 @@ def edge_search_filter_query_constructor(
+         filter_params['edge_source_node_uuids'] = filters.edge_source_node_uuids
+ 
+     if filters.edge_target_node_uuids is not None:
+-        filter_queries.append('m.uuid IN $edge_target_node_uuids')
+         filter_params['edge_target_node_uuids'] = filters.edge_target_node_uuids
+ 
+     if filters.node_labels is not None:

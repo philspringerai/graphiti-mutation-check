@@ -1,0 +1,13 @@
+diff --git a/graphiti_core/search/search.py b/graphiti_core/search/search.py
+index 9a74c84..94c29af 100644
+--- a/graphiti_core/search/search.py
++++ b/graphiti_core/search/search.py
+@@ -404,7 +404,7 @@ async def edge_search(
+             elif config.reranker == EdgeReranker.cross_encoder:
+                 search_result_uuids = [[edge.uuid for edge in result] for result in search_results]
+                 rrf_result_uuids, _ = rrf(search_result_uuids, min_score=reranker_min_score)
+-                rrf_edges = [edge_uuid_map[uuid] for uuid in rrf_result_uuids][: 2 * limit]
++                rrf_edges = [edge_uuid_map[uuid] for uuid in rrf_result_uuids][:limit]
+                 fact_to_uuid_map = {edge.fact: edge.uuid for edge in rrf_edges}
+                 with _trace_phase(
+                     search_tracer,

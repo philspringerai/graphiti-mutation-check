@@ -1,0 +1,13 @@
+diff --git a/graphiti_core/search/search_utils.py b/graphiti_core/search/search_utils.py
+index 41b81d7..9d2e2cd 100644
+--- a/graphiti_core/search/search_utils.py
++++ b/graphiti_core/search/search_utils.py
+@@ -95,7 +95,7 @@ def fulltext_query(query: str, group_ids: list[str] | None, driver: GraphDriver)
+     # Parenthesize the OR'd group clauses: Lucene's classic parser binds AND to its
+     # neighbours, so `A OR B AND (q)` would only require the last group.
+     group_ids_filter = (
+-        '(' + ' OR '.join(group_ids_filter_list) + ') AND ' if group_ids_filter_list else ''
++        ' OR '.join(group_ids_filter_list) + ' AND ' if group_ids_filter_list else ''
+     )
+ 
+     lucene_query = lucene_sanitize(query)

@@ -1,0 +1,12 @@
+diff --git a/graphiti_core/utils/maintenance/edge_operations.py b/graphiti_core/utils/maintenance/edge_operations.py
+index 715a5ef..a2d91d8 100644
+--- a/graphiti_core/utils/maintenance/edge_operations.py
++++ b/graphiti_core/utils/maintenance/edge_operations.py
+@@ -776,7 +776,6 @@ def _apply_temporal_invalidation(
+ 
+     # A candidate that starts later supersedes this edge, so expire this one instead.
+     if resolved_edge.expired_at is None:
+-        invalidation_candidates.sort(key=lambda c: (c.valid_at is None, ensure_utc(c.valid_at)))
+         for candidate in invalidation_candidates:
+             candidate_valid_at_utc = ensure_utc(candidate.valid_at)
+             resolved_edge_valid_at_utc = ensure_utc(resolved_edge.valid_at)

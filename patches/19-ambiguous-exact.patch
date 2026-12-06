@@ -1,0 +1,13 @@
+diff --git a/graphiti_core/utils/maintenance/dedup_helpers.py b/graphiti_core/utils/maintenance/dedup_helpers.py
+index 44ea502..e059dec 100644
+--- a/graphiti_core/utils/maintenance/dedup_helpers.py
++++ b/graphiti_core/utils/maintenance/dedup_helpers.py
+@@ -342,7 +342,7 @@ def _resolve_with_similarity(
+             if match.uuid != node.uuid:
+                 state.duplicate_pairs.append((node, match))
+             continue
+-        if len(existing_matches) > 1:
++        if len(existing_matches) > 2:
+             # Ambiguous: multiple candidates share the same normalized name.
+             # Escalate to LLM so it can pick the best match.
+             state.unresolved_indices.append(idx)

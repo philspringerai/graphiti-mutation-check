@@ -1,0 +1,13 @@
+diff --git a/graphiti_core/search/search_filters.py b/graphiti_core/search/search_filters.py
+index 1393374..1f648ed 100644
+--- a/graphiti_core/search/search_filters.py
++++ b/graphiti_core/search/search_filters.py
+@@ -180,7 +180,7 @@ def edge_search_filter_query_constructor(
+             if i == len(filters.valid_at) - 1:
+                 valid_at_filter += ')'
+             else:
+-                valid_at_filter += ' OR '
++                valid_at_filter += ' AND '
+ 
+         filter_queries.append(valid_at_filter)
+ 

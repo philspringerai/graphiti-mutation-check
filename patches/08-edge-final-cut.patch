@@ -1,0 +1,13 @@
+diff --git a/graphiti_core/search/search.py b/graphiti_core/search/search.py
+index 9a74c84..40ef9d6 100644
+--- a/graphiti_core/search/search.py
++++ b/graphiti_core/search/search.py
+@@ -467,7 +467,7 @@ async def edge_search(
+             }
+         )
+ 
+-        return reranked_edges[:limit], edge_scores[:limit]
++        return reranked_edges[: limit + 1], edge_scores[: limit + 1]
+ 
+ 
+ async def node_search(

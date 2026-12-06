@@ -1,0 +1,13 @@
+diff --git a/graphiti_core/utils/maintenance/dedup_helpers.py b/graphiti_core/utils/maintenance/dedup_helpers.py
+index 44ea502..71cdb55 100644
+--- a/graphiti_core/utils/maintenance/dedup_helpers.py
++++ b/graphiti_core/utils/maintenance/dedup_helpers.py
+@@ -284,7 +284,7 @@ def _resolve_with_identity_properties(
+             continue
+ 
+         matches.sort(key=lambda candidate: (candidate.created_at, candidate.uuid))
+-        match = _promote_resolved_node(node, matches[0])
++        match = _promote_resolved_node(node, matches[-1])
+         state.resolved_nodes[idx] = match
+         state.uuid_map[node.uuid] = match.uuid
+         state.duplicate_pairs.append((node, match))

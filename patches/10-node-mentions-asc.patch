@@ -1,0 +1,13 @@
+diff --git a/graphiti_core/search/search_utils.py b/graphiti_core/search/search_utils.py
+index 41b81d7..5e397d8 100644
+--- a/graphiti_core/search/search_utils.py
++++ b/graphiti_core/search/search_utils.py
+@@ -1660,7 +1660,7 @@ async def episode_mentions_reranker(
+     # rerank by descending mention count - nodes mentioned in the most
+     # episodes rank first, matching the reranker's name and the convention
+     # used by the other count-based rerankers.
+-    sorted_uuids.sort(key=lambda cur_uuid: scores[cur_uuid], reverse=True)
++    sorted_uuids.sort(key=lambda cur_uuid: scores[cur_uuid])
+ 
+     return [uuid for uuid in sorted_uuids if scores[uuid] >= min_score], [
+         scores[uuid] for uuid in sorted_uuids if scores[uuid] >= min_score

@@ -1,0 +1,13 @@
+diff --git a/graphiti_core/search/search_utils.py b/graphiti_core/search/search_utils.py
+index 41b81d7..64f4c53 100644
+--- a/graphiti_core/search/search_utils.py
++++ b/graphiti_core/search/search_utils.py
+@@ -1609,7 +1609,7 @@ async def node_distance_reranker(
+             scores[uuid] = float('inf')
+ 
+     # rerank on shortest distance
+-    filtered_uuids.sort(key=lambda cur_uuid: scores[cur_uuid])
++    filtered_uuids.sort(key=lambda cur_uuid: scores[cur_uuid], reverse=True)
+ 
+     # add back in filtered center uuid if it was filtered out
+     if center_node_uuid in node_uuids:

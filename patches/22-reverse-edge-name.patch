@@ -1,0 +1,13 @@
+diff --git a/graphiti_core/utils/maintenance/edge_operations.py b/graphiti_core/utils/maintenance/edge_operations.py
+index 715a5ef..ed53fd0 100644
+--- a/graphiti_core/utils/maintenance/edge_operations.py
++++ b/graphiti_core/utils/maintenance/edge_operations.py
+@@ -686,7 +686,7 @@ def find_exact_duplicate_edge(
+         _normalize_string_exact(edge.fact),
+     )
+     reverse_edge = seen.get(reverse_key)
+-    if reverse_edge is not None and reverse_edge.name == edge.name:
++    if reverse_edge is not None:
+         return reverse_edge
+ 
+     seen[key] = edge

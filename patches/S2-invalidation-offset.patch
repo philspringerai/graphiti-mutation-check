@@ -1,0 +1,13 @@
+diff --git a/graphiti_core/utils/maintenance/edge_operations.py b/graphiti_core/utils/maintenance/edge_operations.py
+index 715a5ef..0491f30 100644
+--- a/graphiti_core/utils/maintenance/edge_operations.py
++++ b/graphiti_core/utils/maintenance/edge_operations.py
+@@ -1023,7 +1023,7 @@ async def decide_edge_against_candidates(
+                 invalidation_candidates.append(related_edges[idx])
+             elif invalidation_idx_offset <= idx <= max_valid_idx:
+                 # From FACT INVALIDATION CANDIDATES (adjust index by offset)
+-                invalidation_candidates.append(existing_edges[idx - invalidation_idx_offset])
++                invalidation_candidates.append(existing_edges[idx])
+ 
+     return EdgeDecision(
+         duplicates=[related_edges[idx] for idx in duplicate_fact_ids],

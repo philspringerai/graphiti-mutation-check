@@ -1,0 +1,13 @@
+diff --git a/graphiti_core/utils/maintenance/dedup_helpers.py b/graphiti_core/utils/maintenance/dedup_helpers.py
+index 44ea502..0939c3c 100644
+--- a/graphiti_core/utils/maintenance/dedup_helpers.py
++++ b/graphiti_core/utils/maintenance/dedup_helpers.py
+@@ -80,7 +80,7 @@ def _name_entropy(normalized_name: str) -> float:
+ def _has_high_entropy(normalized_name: str) -> bool:
+     """Filter out very short or low-entropy names that are unreliable for fuzzy matching."""
+     token_count = len(normalized_name.split())
+-    if len(normalized_name) < _MIN_NAME_LENGTH and token_count < _MIN_TOKEN_COUNT:
++    if len(normalized_name) < _MIN_NAME_LENGTH or token_count < _MIN_TOKEN_COUNT:
+         return False
+ 
+     return _name_entropy(normalized_name) >= _NAME_ENTROPY_THRESHOLD

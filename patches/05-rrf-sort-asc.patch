@@ -1,0 +1,13 @@
+diff --git a/graphiti_core/search/search_utils.py b/graphiti_core/search/search_utils.py
+index 41b81d7..d8f0d68 100644
+--- a/graphiti_core/search/search_utils.py
++++ b/graphiti_core/search/search_utils.py
+@@ -1557,7 +1557,7 @@ def rrf(
+             scores[uuid] += 1 / (i + rank_const)
+ 
+     scored_uuids = [term for term in scores.items()]
+-    scored_uuids.sort(reverse=True, key=lambda term: term[1])
++    scored_uuids.sort(key=lambda term: term[1])
+ 
+     sorted_uuids = [term[0] for term in scored_uuids]
+ 
